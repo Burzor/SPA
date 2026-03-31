@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Velora Spa | The Art of Serenity</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Lightbox -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: none;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0F0C09;
+      color: #E9DFD4;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Cursor */
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #D4AF7A;
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid rgba(212, 175, 122, 0.6);
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: all 0.15s ease-out;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Scroll Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, #D4AF7A, #F2D9BB);
+      z-index: 1001;
+      transition: width 0.1s ease;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.5rem 2rem;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      background: transparent;
+    }
+    nav.scrolled {
+      background: rgba(15, 12, 9, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(212, 175, 122, 0.2);
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #F2E2C6;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .logo i {
+      color: #D4AF7A;
+      margin-right: 6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #F2E2C6;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background: #D4AF7A;
+      transition: 0.25s;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .menu-btn {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #F2E2C6;
+      z-index: 1002;
+    }
+
+    /* Hero Section with Video */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+      z-index: -1;
+    }
+    .hero-content {
+      max-width: 900px;
+      padding: 2rem;
+      animation: fadeInUp 1.2s ease-out;
+    }
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 600;
+      color: #FFF5EA;
+      text-shadow: 0 4px 25px rgba(0,0,0,0.3);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #F2E2C6;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #D4AF7A, #B88953);
+      color: #0F0C09;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #D4AF7A;
+      color: #D4AF7A;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #D4AF7A;
+      color: #0F0C09;
+      transform: translateY(-3px);
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    /* Floating Action Button */
+    .floating-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #D4AF7A;
+      color: #0F0C09;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      z-index: 99;
+      transition: 0.25s;
+      text-decoration: none;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 122, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(212, 175, 122, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 122, 0); }
+    }
+    .floating-btn:hover {
+      transform: scale(1.08);
+      background: #B88953;
+    }
+
+    /* Sections */
+    section {
+      padding: 7rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 500;
+      margin-bottom: 3.5rem;
+      color: #F2E2C6;
+    }
+    .section-title span {
+      display: inline-block;
+      position: relative;
+    }
+    .section-title span:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 20%;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #D4AF7A, transparent);
+    }
+
+    /* Services Grid with 3D Tilt */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: rgba(25, 20, 17, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(212, 175, 122, 0.2);
+      box-shadow: 0 15px 35px -12px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212,175,122,0.1), transparent);
+      transition: 0.6s;
+    }
+    .service-card:hover::before {
+      left: 100%;
+    }
+    .service-card i {
+      font-size: 3rem;
+      color: #D4AF7A;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+      color: #F2E2C6;
+    }
+    .service-card p {
+      color: #CBBFAE;
+    }
+    .service-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #D4AF7A;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5);
+    }
+
+    /* About with parallax */
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+      color: #D9CFC2;
+    }
+    .about-img {
+      flex: 1;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.4);
+      transition: 0.4s;
+    }
+    .about-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.7s;
+    }
+    .about-img:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .gallery-item {
+      border-radius: 28px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.4);
+      aspect-ratio: 4 / 5;
+      transition: 0.3s;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.6s;
+    }
+    .gallery-item:hover {
+      transform: scale(0.98);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Contact with glassmorphism */
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: rgba(20, 16, 13, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 2.8rem;
+      border: 1px solid rgba(212, 175, 122, 0.25);
+      box-shadow: 0 20px 40px -15px rgba(0,0,0,0.3);
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #F2E2C6;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .contact-detail i {
+      font-size: 1.5rem;
+      color: #D4AF7A;
+      width: 40px;
+    }
+    .contact-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .contact-form input, .contact-form textarea {
+      padding: 1rem 1.2rem;
+      border: 1px solid rgba(212, 175, 122, 0.4);
+      border-radius: 40px;
+      background: rgba(15, 12, 9, 0.6);
+      color: #F2E2C6;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color: #D4AF7A;
+      outline: none;
+      background: rgba(15, 12, 9, 0.8);
+    }
+    footer {
+      background: #0C0907;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(212, 175, 122, 0.2);
+      color: #B89A78;
+    }
+
+    /* Scroll Reveal – Triggers on every scroll direction */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(40px) scale(0.96);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1), transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      will-change: opacity, transform;
+    }
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Different delays for staggered children */
+    .services-grid .scroll-reveal:nth-child(1) { transition-delay: 0s; }
+    .services-grid .scroll-reveal:nth-child(2) { transition-delay: 0.1s; }
+    .services-grid .scroll-reveal:nth-child(3) { transition-delay: 0.2s; }
+    .services-grid .scroll-reveal:nth-child(4) { transition-delay: 0.3s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .cursor-dot, .cursor-ring { display: none; }
+      body { cursor: auto; }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 75%;
+        height: 100vh;
+        background: #0F0C09;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: left 0.4s ease;
+        box-shadow: 5px 0 25px rgba(0,0,0,0.5);
+        z-index: 1001;
+      }
+      .nav-links a {
+        color: #F2E2C6 !important;
+        font-size: 1.2rem;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .menu-btn {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+      section {
+        padding: 4rem 1.5rem;
+      }
+      .section-title {
+        font-size: 2.4rem;
+      }
+    }
+    @media (max-width: 550px) {
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .contact-wrapper {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo"><i class="fas fa-feather-alt"></i> Velora</a>
+    <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Rituals</a></li>
+      <li><a href="#about">Philosophy</a></li>
+      <li><a href="#gallery">Sanctuary</a></li>
+      <li><a href="#contact">Reserve</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero with video -->
+<section id="home" class="hero">
+  <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80">
+    <source src="https://player.vimeo.com/external/369375867.sd.mp4?s=2737b66f9e73ac78ec09f4e5ed8d28ea0a6f4f1a&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Where Silence Speaks</h1>
+    <p>Immerse in timeless rituals, organic luxury, and profound stillness. Your sanctuary awaits.</p>
+    <a href="#contact" class="btn">Awaken Now <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <h2 class="section-title scroll-reveal"><span>Sacred Rituals</span></h2>
+  <div class="services-grid">
+    <div class="service-card scroll-reveal"><i class="fas fa-gem"></i><h3>Gold Radiance</h3><p>24K gold & caviar lift – luminosity & regeneration.</p></div>
+    <div class="service-card scroll-reveal"><i class="fas fa-fire"></i><h3>Obsidian Stone</h3><p>Volcanic basalt & warm oils melt tension.</p></div>
+    <div class="service-card scroll-reveal"><i class="fas fa-feather-alt"></i><h3>Shirodhara Flow</h3><p>Warm oil poured on the third eye – deep calm.</p></div>
+    <div class="service-card scroll-reveal"><i class="fas fa-water"></i><h3>Crystal Sound Bath</h3><p>Alchemy bowls & reiki energy alignment.</p></div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2 class="section-title scroll-reveal"><span>Our Essence</span></h2>
+  <div class="about-container">
+    <div class="about-text scroll-reveal">
+      <p>Velora is born from the belief that true beauty emerges from deep rest. We blend ancient Ayurvedic wisdom, modern neuroscience, and pure botanicals to curate transformative journeys.</p>
+      <p>Each experience is guided by intuition, precision, and the finest organic ingredients. Our atelier is a cocoon of silence, where every detail – from lighting to scent – invites you to surrender.</p>
+      <p><i class="fas fa-leaf" style="color:#D4AF7A;"></i> Wildcrafted & organic · <i class="fas fa-hand-sparkles"></i> Master practitioners · <i class="fas fa-moon"></i> Private suites</p>
+      <a href="#contact" class="btn btn-outline" style="margin-top: 1rem;">Discover Your Ritual</a>
+    </div>
+    <div class="about-img scroll-reveal">
+      <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Serene treatment room">
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <h2 class="section-title scroll-reveal"><span>Visual Poetry</span></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item scroll-reveal"><a href="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="gallery"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Massage"></a></div>
+    <div class="gallery-item scroll-reveal"><a href="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="gallery"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Aromatherapy"></a></div>
+    <div class="gallery-item scroll-reveal"><a href="https://images.unsplash.com/photo-1600334086081-88494e2f8d8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="gallery"><img src="https://images.unsplash.com/photo-1600334086081-88494e2f8d8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hydrotherapy"></a></div>
+    <div class="gallery-item scroll-reveal"><a href="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="gallery"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lounge"></a></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2 class="section-title scroll-reveal"><span>Reserve Your Journey</span></h2>
+  <div class="contact-wrapper">
+    <div class="contact-info scroll-reveal">
+      <h3>Connect in Stillness</h3>
+      <div class="contact-detail"><i class="fas fa-map-marker-alt"></i><span>42 Tranquil Lane, Sedona, AZ 86336</span></div>
+      <div class="contact-detail"><i class="fas fa-phone-alt"></i><span>+1 (928) 555-0921</span></div>
+      <div class="contact-detail"><i class="fas fa-envelope"></i><span>sanctuary@velora.com</span></div>
+      <div class="contact-detail"><i class="fas fa-clock"></i><span>Daily 9am – 10pm | Private sessions</span></div>
+    </div>
+    <form class="contact-form scroll-reveal" id="contactForm">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="tel" placeholder="Phone (optional)">
+      <textarea rows="4" placeholder="Your intention..."></textarea>
+      <button type="submit" class="btn">Send Message <i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Velora Spa — The Art of Serenity. All rights reserved.</p>
+  <div style="margin-top: 0.8rem; font-size: 1.3rem;">
+    <i class="fab fa-instagram" style="margin: 0 10px; cursor: pointer;"></i>
+    <i class="fab fa-facebook-f" style="margin: 0 10px; cursor: pointer;"></i>
+    <i class="fab fa-pinterest" style="margin: 0 10px; cursor: pointer;"></i>
+  </div>
+</footer>
+
+<a href="#contact" class="floating-btn"><i class="fas fa-calendar-alt"></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+<script>
+  (function() {
+    // Custom Cursor (only on desktop)
+    if (window.matchMedia("(min-width: 860px)").matches) {
+      const cursorDot = document.querySelector('.cursor-dot');
+      const cursorRing = document.querySelector('.cursor-ring');
+      document.addEventListener('mousemove', (e) => {
+        cursorDot.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+        cursorRing.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+      });
+      document.addEventListener('mouseleave', () => {
+        cursorDot.style.opacity = '0';
+        cursorRing.style.opacity = '0';
+      });
+      document.addEventListener('mouseenter', () => {
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+      });
+    }
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.querySelector('.progress-bar').style.width = scrolled + '%';
+    });
+
+    // Navbar background
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (menuBtn) {
+      menuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        const icon = menuBtn.querySelector('i');
+        if (navLinks.classList.contains('active')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+          const icon = menuBtn.querySelector('i');
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        });
+      });
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === "#" || targetId === "") return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, null, targetId);
+        }
+      });
+    });
+
+    // ========== SCROLL REVEAL – ANIMATES ON EVERY SCROLL DIRECTION ==========
+    const revealElements = document.querySelectorAll('.scroll-reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        } else {
+          // Remove class to allow re-animation when scrolling back up/down
+          entry.target.classList.remove('revealed');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Form submission
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert("✨ Thank you. Our concierge will reply within 24 hours to craft your personal journey.");
+        contactForm.reset();
+      });
+    }
+
+    // Active link highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+    function setActive() {
+      let scroll = window.scrollY + 150;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const bottom = top + section.offsetHeight;
+        if (scroll >= top && scroll < bottom) {
+          const id = section.getAttribute('id');
+          navItems.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+          });
+        }
+      });
+    }
+    window.addEventListener('scroll', setActive);
+    setActive();
+
+    lightbox.option({ resizeDuration: 200, wrapAround: true });
+  })();
+</script>
+</body>
+</html>
